@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span>Student Expense Buddy<small>STUDENT FINANCE</small></span></a>
+      <div class="nav-label">MENU</div>
+      <nav>
+        <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#transactions"><span>↕</span> Transactions</a>
+        <a class="nav-link" href="#analytics"><span>◔</span> Analytics</a>
+        <a class="nav-link" href="#budget"><span>◎</span> Budget</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Small steps,<br>smart savings.</strong><p>Keep an eye on your spending and reach your goals.</p></div>
+        <div class="profile"><div class="avatar">ST</div><div><strong>Student</strong><small>Personal account</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div><div class="eyebrow">YOUR MONEY, IN CONTROL</div><h1>Dashboard</h1></div>
+        <div class="top-actions"><button class="icon-button" id="themeButton" title="Change theme">☼</button><button class="reset-button" id="resetButton">↻ Reset</button><button class="primary-button" id="openExpense">＋ Add expense</button></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><h2>Good to see you <span>✦</span></h2><p>Here is what's happening with your money.</p></div>
+        <div class="month-pill"><span class="status-dot"></span><span id="monthLabel">This month</span></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card balance-card"><div class="stat-top"><span>Total balance</span><span class="stat-icon">◈</span></div><div class="stat-value" id="balanceValue">Rs. 0</div><div class="stat-foot"><span class="mini-trend">↗</span> Your available balance</div><div class="balance-decoration"></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Total income</span><span class="stat-icon green-icon">↙</span></div><div class="stat-value" id="incomeValue">Rs. 0</div><div class="stat-foot">Money received</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Total expenses</span><span class="stat-icon orange-icon">↗</span></div><div class="stat-value" id="expenseValue">Rs. 0</div><div class="stat-foot">Money spent</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Monthly budget</span><span class="stat-icon purple-icon">◎</span></div><div class="stat-value" id="budgetValue">Rs. 20,000</div><div class="stat-foot" id="budgetFoot">Budget available</div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel" id="analytics">
+          <div class="panel-heading"><div><h3>Spending overview</h3><p>Your expense activity</p></div><span class="tag">Last 7 days</span></div>
+          <div class="chart-legend"><span><i class="legend-dot purple-dot"></i> Expenses</span><span><i class="legend-dot pale-dot"></i> Income</span></div>
+          <div class="bar-chart" id="weeklyChart"></div>
+        </article>
+        <article class="panel budget-panel" id="budget">
+          <div class="panel-heading"><div><h3>Budget tracker</h3><p>Monthly spending limit</p></div><span class="panel-more">•••</span></div>
+          <div class="budget-circle" id="budgetCircle"><div><strong id="budgetPercent">0%</strong><small>used so far</small></div></div>
+          <div class="budget-numbers"><div><small>Spent</small><strong id="budgetSpent">Rs. 0</strong></div><div><small>Remaining</small><strong id="budgetRemaining">Rs. 20,000</strong></div></div>
+          <button class="outline-button" id="editBudget">Edit monthly budget</button>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-heading transaction-heading"><div><h3>Recent transactions</h3><p>Your latest money activity</p></div><div class="transaction-tools"><select id="filterCategory"><option value="All">All categories</option><option>Food</option><option>Transport</option><option>Education</option><option>Shopping</option><option>Other</option></select><button class="text-button" id="showAll">View all ↗</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="transactionList"><tr><td colspan="5" class="empty-state">No transactions yet. Add your first expense.</td></tr></tbody></table></div>
+      </section>
+      <footer>Made for smarter student spending <span>✦</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="expenseModal">
+    <div class="modal">
+      <div class="modal-heading"><div><span class="eyebrow">KEEP TRACK</span><h2>Add transaction</h2></div><button class="close-button" id="closeExpense">×</button></div>
+      <form id="expenseForm">
+        <label>Description<input id="description" type="text" placeholder="e.g. Lunch at university" required maxlength="45"></label>
+        <div class="form-row"><label>Amount (Rs.)<input id="amount" type="number" min="1" step="1" placeholder="500" required></label><label>Type<select id="transactionType"><option value="expense">Expense</option><option value="income">Income</option></select></label></div>
+        <div class="form-row"><label>Category<select id="category"><option>Food</option><option>Transport</option><option>Education</option><option>Shopping</option><option>Other</option></select></label><label>Date<input id="transactionDate" type="date" required></label></div>
+        <button class="primary-button submit-button" type="submit">Save transaction</button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</body>
+</html>
